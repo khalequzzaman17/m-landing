@@ -1,0 +1,13 @@
+Options -Indexes
+RewriteEngine On
+
+# Block framework internals, secrets, metadata, dependency manifests, logs, backups, and archives.
+RewriteRule ^(app|core|config|database|routes|storage|tests|release|vendor)(/|$) - [F,L]
+RewriteRule (^|/)\. - [F,L]
+RewriteRule (^|/)(composer\.(json|lock)|package(-lock)?\.json|pnpm-lock\.yaml|yarn\.lock|README(\.md)?|CHANGELOG(\.md)?|LICENSE|phpunit\.xml(\.dist)?|artisan|server\.php|webpack\.mix\.js|vite\.config\.(js|ts)|tailwind\.config\.(js|cjs|mjs)|postcss\.config\.(js|cjs|mjs))$ - [F,L,NC]
+RewriteRule \.(env|ini|log|sql|sqlite|bak|backup|old|orig|save|swp|tmp|temp|dist|example|pem|key|crt|cer|p12|pfx|phar|sh|bat|cmd|ps1|zip|rar|7z|tar|tgz|gz|bz2|xz)$ - [F,L,NC]
+
+# Route all public requests through /public.
+RewriteRule ^$ public/ [L]
+RewriteRule ^public/ - [L]
+RewriteRule ^(.*)$ public/$1 [L]

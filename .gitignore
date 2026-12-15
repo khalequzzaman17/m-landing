@@ -1,0 +1,27 @@
+# Environment & secrets
+.env
+.env.tmp.*
+
+# Runtime storage, logs, locks & rate limits
+storage/logs/*
+storage/ratelimit/*
+storage/installed.lock
+storage/install.lock
+!storage/.htaccess
+
+# Build & release artifacts
+release/
+
+# Logs, backups & temporary files
+*.log
+*.tmp
+*.bak
+*.old
+*.orig
+*.swp
+
+# OS & IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
